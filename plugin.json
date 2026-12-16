@@ -4,6 +4,7 @@
         { "hook": "static:app.load", "method": "init"},
         { "hook": "filter:admin.header.build", "method": "adminMenu"},
         { "hook": "action:topic.post", "method": "onTopicPost"},
+        { "hook": "action:topics.scheduled.notify", "method": "onScheduledTopicsNotify"},
         { "hook": "action:topic.reply", "method": "onTopicReply"},
         { "hook": "action:user.delete", "method": "onUserDelete"}
     ],
