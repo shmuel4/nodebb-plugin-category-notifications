@@ -13,6 +13,11 @@
 						<option value="both">Send Both Email and Notification</option>
 					</select>
 				</div>
+				<div class="form-check form-switch mt-3">
+					<input class="form-check-input" type="checkbox" id="replies" name="replies" />
+					<label class="form-check-label" for="replies">{{tx("categorynotifications:admin.replies")}}</label>
+					<p class="form-text">{{tx("categorynotifications:admin.replies-help")}}</p>
+				</div>
 			</form>
 		</div>
 

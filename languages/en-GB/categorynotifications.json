@@ -2,5 +2,7 @@
 	"subscribe": "Subscribe",
 	"unsubscribe": "Unsubscribe",
 	"new-topic-in": "New Topic in %1",
-	"new-reply-in": "New Reply in %1"
+	"new-reply-in": "New Reply in %1",
+	"admin.replies": "Notify subscribers about every new reply",
+	"admin.replies-help": "When this is off, subscribers only hear about new topics in the category, and replies send no notification or email."
 }
