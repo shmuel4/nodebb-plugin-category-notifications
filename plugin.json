@@ -6,7 +6,9 @@
         { "hook": "action:topic.post", "method": "onTopicPost"},
         { "hook": "action:topics.scheduled.notify", "method": "onScheduledTopicsNotify"},
         { "hook": "action:topic.reply", "method": "onTopicReply"},
-        { "hook": "action:user.delete", "method": "onUserDelete"}
+        { "hook": "action:user.delete", "method": "onUserDelete"},
+        { "hook": "filter:user.customSettings", "method": "addUserSetting"},
+        { "hook": "filter:user.saveSettings", "method": "saveUserSetting"}
     ],
     "scripts": [
 		"public/scripts/client.js"

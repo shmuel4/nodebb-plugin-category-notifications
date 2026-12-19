@@ -16,7 +16,7 @@
 				<tr>
 					<td style="padding: 0px 40px; font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol; font-size: 15px; line-height: 20px; color: #555555;">
 						<h1 style="margin: 0 0 10px 0; font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol; font-size: 18px; line-height: 21px; color: #aaaaaa; font-weight: normal;">
-							<a href="{url}/user/{user.slug}">{user.name}</a> has posted a new reply to "<a href="{url}/topic/{topicSlug}">{title}</a>" in "<a href="{url}/category/{category.slug}">{category.name}</a>"
+							<a href="{url}/user/{user.slug}">{user.name}</a> {{tx("categorynotifications:email.posted-reply")}} "<a href="{url}/topic/{topicSlug}">{title}</a>" {{tx("categorynotifications:email.in-category")}} "<a href="{url}/category/{category.slug}">{category.name}</a>"
 						</h1>
 					</td>
 				</tr>
@@ -34,12 +34,21 @@
 							<tr>
 								<td style="border-radius: 3px; background: #222222; text-align: center;" class="button-td">
 									<a href="{url}/post/{pid}" style="background: #222222; border: 15px solid #222222; font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol; font-size: 13px; line-height: 1.1; text-align: center; text-decoration: none; display: block; border-radius: 3px; font-weight: bold;" class="button-a">
-										<span style="color:#ffffff;" class="button-link">View Post &rarr;</span>
+										<span style="color:#ffffff;" class="button-link">{{tx("categorynotifications:email.view-post")}} {{{ if rtl }}}&larr;{{{ else }}}&rarr;{{{ end }}}</span>
 									</a>
 								</td>
 							</tr>
 						</table>
 						<!-- Button : END -->
+					</td>
+				</tr>
+				<tr>
+					<td style="padding: 0px 40px 32px 40px; font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol; font-size: 12px; line-height: 18px; color: #888888;">
+						{{tx("categorynotifications:email.footer.reason", category.name)}}
+						<br />
+						<a href="{categoryUnsubscribeUrl}" style="color: #888888;">{{tx("categorynotifications:email.footer.unsubscribe")}}</a>
+						&middot;
+						<a href="{url}/uid/{uid}/settings" style="color: #888888;">{{tx("categorynotifications:email.footer.settings")}}</a>
 					</td>
 				</tr>
 			</table>
