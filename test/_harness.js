@@ -94,6 +94,12 @@ const user = {
 
 const categories = {
 	names: { 5: 'News', 6: 'Other' },
+	watchStates: { ignoring: 1, notwatching: 2, tracking: 3, watching: 4 },
+	watching: new Map(), // cid -> Set(uid) watching it in core
+	async getUidsWatchStates(cid, uids) {
+		const w = categories.watching.get(String(cid)) || new Set();
+		return uids.map(uid => (w.has(String(uid)) ? 4 : 2));
+	},
 	async getCategoryField(cid, field) {
 		return field === 'name' ? (categories.names[cid] || null) : null;
 	},
@@ -114,6 +120,10 @@ const privileges = {
 };
 
 const topics = {
+	followers: new Map(), // tid -> [uid]
+	async getFollowers(tid) {
+		return topics.followers.get(String(tid)) || [];
+	},
 	async filterIgnoringUids(tid, uids) {
 		return uids;
 	},
@@ -178,6 +188,8 @@ function reset() {
 	sentEmails.length = 0;
 	pluginSettings.type = 'email';
 	pluginSettings.replies = undefined;
+	categories.watching.clear();
+	topics.followers.clear();
 }
 
 // Minimal Express-like response
@@ -209,6 +221,6 @@ function fakeRes() {
 }
 
 module.exports = {
-	db, nconf, emailer, meta, user, categories, translator, routeHelpers,
+	db, nconf, emailer, meta, user, categories, topics, translator, routeHelpers,
 	pluginSettings, sentEmails, reset, fakeRes,
 };
